@@ -1,6 +1,55 @@
+/* SpeeDe3DGS — page-specific styles.
+ *
+ * Layout/grid come from the purged Bulma subset (bulma.min.css); icons from
+ * icons.css; the results carousels from slideshow.css; the PDF viewer from
+ * pdf-modal.css. This file holds only what is particular to this page: the
+ * comparison slider, the hero text, and the desktop/mobile equation variants.
+ *
+ * Headings fall back to the self-hosted Noto Sans while Google Sans loads
+ * asynchronously, so the async swap is a font change rather than invisible text.
+ */
+
 body {
   font-family: 'Noto Sans', sans-serif;
 }
+
+/* ---- Reducing the heading reflow ----
+ *
+ * Google Sans is proprietary, so it cannot be self-hosted and has to arrive from
+ * Google's CDN after first paint. Headings therefore render once in the fallback
+ * and again in Google Sans, and because the two have different metrics the title
+ * re-wrapped — "Pruning" jumped up a line as it swapped.
+ *
+ * This is a metrics-matched fallback: Noto Sans is ~4% wider per character than
+ * Google Sans at the same size, so nudging it down closes most of the gap and the
+ * swap becomes a change of shape rather than a change of layout. Google Sans
+ * itself is unaffected; this face is only ever used while it is in flight.
+ */
+@font-face {
+  font-family: 'Google Sans Fallback';
+  src: local('Noto Sans'), local('Helvetica Neue'), local('Arial');
+  size-adjust: 96%;
+  ascent-override: 95%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* Keeps a phrase from being split across lines — but only where the phrase can
+   actually fit. Below ~360px a long method name is wider than the viewport even at
+   the clamped title size, and an unbreakable span that wide forces the whole page
+   to scroll sideways. A very small screen gets a mid-phrase break instead, which is
+   the lesser problem. */
+.nowrap {
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 400px) {
+  .nowrap {
+    white-space: normal;
+  }
+}
+
+/* ---- Comparison slider (canvas, driven by video_comparison.js) ---- */
 
 .video-compare-container {
   width: 100%;
@@ -9,6 +58,9 @@ body {
   position: relative;
   display: block;
   line-height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
 }
 
 .videoMerge {
@@ -22,6 +74,24 @@ body {
   background-size: cover;
 }
 
+/* Only the canvas is meant to be visible; the <video> is just the frame source.
+   resizeAndPlay() sets height:0 on it, but an `aspect-ratio` on the same element
+   re-derives a height from its width and wins, leaving a white band above the
+   canvas inside the rounded container. Collapse it here instead, and let the
+   canvas carry the ratio that reserves space before JS sizes it. */
+.video-compare-container video.video {
+  display: block;
+  width: 100%;
+  height: 0;
+}
+
+/* The source is a side-by-side pair, so the visible half is 16:9. Without this
+   the canvas holds its default 300x150 ratio until the slider initialises. */
+.video-compare-container canvas.videoMerge {
+  aspect-ratio: 16 / 9;
+}
+
+/* ---- Hero / teaser ---- */
 
 .footer .icon-link {
   font-size: 25px;
@@ -33,58 +103,23 @@ body {
   margin-bottom: 5px;
 }
 
-.dnerf {
-  font-variant: small-caps;
-}
-
-
-.hero-teaser {
-  padding-bottom: 3rem;
-}
-
-.teaser .hero-body {
-  padding-top: 0;
-  padding-bottom: 3rem;
-}
-
 .teaser {
-  font-family: 'Google Sans', sans-serif;
+  font-family: 'Google Sans', 'Google Sans Fallback', 'Noto Sans', sans-serif;
 }
-
-.teaser-video {
-  width: 100%;
-  max-width: 100%;
-  display: block;
-  margin: 0 auto;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-
 
 .publication-title {
+  color: #000;
   margin-top: -20px;
-}
-
-.publication-banner {
-  max-height: parent;
-}
-
-.publication-banner video {
-  position: relative;
-  left: auto;
-  top: auto;
-  transform: none;
-  object-fit: fit;
-}
-
-.publication-title {
-  font-family: 'Google Sans', sans-serif;
+  font-family: 'Google Sans', 'Google Sans Fallback', 'Noto Sans', sans-serif;
 }
 
 .publication-authors {
   color: #000;
-  font-family: 'Google Sans', sans-serif;
+  font-family: 'Google Sans', 'Google Sans Fallback', 'Noto Sans', sans-serif;
+}
+
+.publication-authors a {
+  color: var(--link) !important;
 }
 
 .publication-venue {
@@ -92,36 +127,41 @@ body {
   font-weight: bold;
 }
 
-.publication-awards {
-  color: #ff3860;
-  width: fit-content;
-  font-weight: bolder;
-}
-
-.publication-authors a {
-  color: hsl(204, 60%, 30%) !important;
-}
-
-.publication-authors a:hover {
-  text-decoration: underline;
-}
-
 .author-block {
   display: inline-block;
 }
 
+/* The "* denotes equal contribution" line, tucked under the author list. Bulma's
+   .columns carries a bottom margin that left a visible gap between the two; this
+   pulls it closed. Was an inline `margin-bottom: -5px`.
+
+   The selector has to include `.columns` to outrank
+   `.columns:not(:last-child){margin-bottom:calc(1.5rem - .75rem)}` — one class loses
+   to two, so as a bare `.author-note` this kept Bulma's 12px and the gap it was
+   written to close stayed open. */
+.columns.author-note {
+  margin-bottom: -5px;
+}
+
+/* Caption directly under the results carousels. Was Bulma's `mt-1` helper, which
+   says how much space rather than what the element is. */
+.results-note {
+  margin-top: 0.25rem;
+}
+
+/* The embedded talk gets the same raised surface as the other media on the page,
+   so the player reads as an inset object rather than a hole cut in the layout.
+   The shadow sits on this wrapper, not the <iframe>: `overflow: hidden` is what
+   clips the player to the rounded corners and would clip a child's shadow, but an
+   element's own shadow still paints outside its clip. */
 .publication-video {
   position: relative;
   width: 100%;
   height: 0;
   padding-bottom: 56.25%;
-
   overflow: hidden;
   border-radius: 10px !important;
-}
-
-.publication-image-half {
-  width: 50;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
 }
 
 .publication-video iframe {
@@ -132,250 +172,249 @@ body {
   height: 100%;
 }
 
-.results-carousel {
-  overflow: hidden;
+/* ---- Media sized to the source resolution ----
+ *
+ * The teaser is 808px wide and shows only its left half (404px visible); the TSP
+ * comparison in the Method section is a 960x270 side-by-side, so 480px is visible.
+ * Both were being stretched across the full content column, which upscaled them
+ * 2x or more and read as grainy next to the sharper results.
+ *
+ * The TSP slider is capped to the same width as a selected results slide, so the
+ * two read as the same kind of figure rather than two different sizes.
+ */
+@media screen and (min-width: 769px) {
+  /* Between the abstract column (744px, where this used to sit and was actually
+     downscaled) and the full-bleed teasers on the sibling pages (~1300px). The
+     source is 808x480 with the whole frame visible — not a side-by-side pair — so
+     1020px upscales it 1.26x: enough presence to read as the page's opening figure,
+     well short of the 1.6x that made it soft at full width. */
+  #teaser {
+    max-width: 1020px;
+  }
+
+  /* Fills the content column it sits in (763px) rather than being capped narrower
+     than the prose around it. The 960x270 source shows a 480px half, so this upscales
+     it 1.59x — the same order as the results carousels, and the figure now lines up
+     with the text it is described by instead of floating inset. */
+  .compare-sd {
+    max-width: 100%;
+  }
 }
 
-.results-carousel .item {
-  margin: 5px;
-  /* overflow: hidden; */
-  border: 1px solid #bbb;
+#teaser {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
   border-radius: 10px;
-  padding: 0;
-  font-size: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
 }
 
-.results-carousel video {
-  margin: 0;
-  width: 100%;
+/* ---- Carousel widths matched to the source resolution ----
+ *
+ * These clips are small at source and there is no larger master to re-encode from:
+ * the real-world scenes are 480x270 (the side-by-side pairs are 960 wide, of which
+ * only half is ever drawn) and the synthetic ones are 800x800. The peeking carousel
+ * centres one slide at ~914px, which upscaled the 480px clips 1.9x and made them
+ * visibly grainy — the original 2-up carousel had shown them at roughly 1:1.
+ *
+ * Capping each carousel near its own source width restores that, and the peeking
+ * neighbours grow into the space left over.
+ *
+ * Desktop only. Below 768px slideshow.css sets `--slideshow-peek: 1` so the active
+ * slide fills the content column and the neighbours are hidden; overriding
+ * `--slideshow-slide-w` there instead would pin the slide to 560px on a phone —
+ * narrower than the column, which is worse than a little softness.
+ */
+@media screen and (min-width: 769px) {
+
+  /* Both carousels are held to the same slide width so the Results section reads as
+     one set of figures rather than two differently-sized ones. That costs the
+     real-world clips some sharpness — their visible half is 480px at source, so this
+     upscales them 1.5x instead of the 1.17x a 560px cap gave — but a visible step in
+     figure size between the two rows was the more distracting of the two problems. */
+  .slideshow-sd,
+  .slideshow-square {
+    --slideshow-slide-w: min(720px, 68%);
+  }
 }
 
-.interpolation-panel {
-  background: #f5f5f5;
-  border-radius: 10px;
+/* ---- Table legend swatches ----
+ *
+ * The three chips in the results caption that name the colours used in the table.
+ * Was the same inline style attribute repeated on each span with only the fill
+ * differing.
+ *
+ * The text colour is stated rather than inherited: #e6a09f, the lightest fill, gives
+ * only 4.18:1 against the #4a4a4a body colour, short of the 4.5:1 WCAG AA asks for at
+ * this size. #363636 — Bulma's own value for <strong> — takes it to 5.69:1 and leaves
+ * the fills alone, since those have to match the colours in the table itself.
+ */
+.swatch {
+  color: #363636;
+  padding: 0 3px;
+  border-radius: 3px;
 }
 
-.interpolation-panel .interpolation-image {
-  width: 100%;
-  border-radius: 5px;
+.swatch-low {
+  background-color: #e6a09f;
 }
 
-.interpolation-panel .slider {
-  margin: 0 !important;
+.swatch-best {
+  background-color: #86E655;
 }
 
-#interpolation-image-wrapper {
-  width: 100%;
+.swatch-second {
+  background-color: #D0F0C0;
 }
 
-#interpolation-image-wrapper img {
-  border-radius: 5px;
+/* The Results section stacks two carousels — real-world scenes above, synthetic
+   below — in sibling `.container`s with no gap between them, so they read as one
+   run. A little breathing room separates them without implying a section break. */
+#results .container + .container {
+  margin-top: 2rem;
 }
 
-.bal-container-small {
-  position: relative;
-  width: 100%;
+/* ---- Figures ---- */
+
+figcaption {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 8px;
+}
+
+/* A table caption sits above its table and needs more air than an image caption,
+   and is not italic — Bulma's .content styles <figcaption> italic by default.
+   Was an inline style attribute on the element. */
+.table-caption {
+  font-style: normal;
+  margin-top: 2em;
+  margin-bottom: 1em;
+}
+
+/* Figures lifted from the paper sit on their own white background, so a raised
+   surface would outline the whitespace rather than the content. The teaser and the
+   result clips are rendered imagery and do keep their shadow. */
+.paper-figure {
+  display: block;
   max-width: 100%;
-  height: 400px;
-  cursor: grab;
-  overflow: hidden;
-  border-radius: 10px;
-  margin: 0 auto 2rem auto;
+  height: auto;
+  margin: 0 auto 1.5rem;
 }
 
+/* ---- Related work ----
+   Was an <ol> whose items ran title, "(CVPR 2025)", "[BibTeX]" and the description
+   together as one inline paragraph. The numbering implied a ranking that isn't
+   there, and the bracketed metadata competed with the title. Each entry now has a
+   title line above its description, with the venue as a quiet badge. */
 
+.related-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 
-.bal-container-big {
+.related-item + .related-item {
+  margin-top: 1.5rem;
+}
+
+.related-title {
+  margin-bottom: 0.2rem !important;
+}
+/* Venue and BibTeX sit on their own line under the title, so a long paper name
+   never has to share a baseline with them. */
+.related-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem !important;
+}
+
+.related-title > a:first-child {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--link);
+}
+
+/* Metadata, not a heading: sized and coloured to sit behind the title. */
+.related-venue {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #595959;
+  background: #f0f0f0;
+  border-radius: 999px;
+  padding: 0.15em 0.6em;
+  white-space: nowrap;
+}
+
+/* A quiet secondary action. The underline appears on hover so the link is
+   discoverable without shouting on every entry. */
+.related-bibtex {
+  font-size: 0.82rem;
+  color: #595959;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.related-bibtex:hover {
+  color: #363636;
+  border-bottom-color: #b5b5b5;
+}
+
+/* ---- BibTeX block ----
+   Was a long inline style attribute on both the container and its button. */
+
+.bibtex-container {
   position: relative;
-  width: 100%;
-  height: 400px;
-  cursor: grab;
-  overflow: hidden;
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 0.5rem;
 }
 
-.bal-after {
-  display: block;
+.copy-code-btn {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.bal-before {
-  display: block;
-  position: absolute;
-  top: 0;
-  /* right: 0; */
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 15;
-  overflow: hidden;
-}
-
-.bal-before-inset {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-}
-
-.bal-after img,
-.bal-before img {
-  object-fit: cover;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-position: 50% 50%;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  -webkit-user-select: none;
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -o-user-select: none;
-  user-select: none;
-}
-
-.bal-beforePosition {
-  background: #121212;
-  color: #fff;
-  left: 0;
-  pointer-events: none;
-  border-radius: 0.2rem;
-  padding: 2px 10px;
-}
-
-.bal-afterPosition {
-  background: #121212;
-  color: #fff;
-  right: 0;
-  pointer-events: none;
-  border-radius: 0.2rem;
-  padding: 2px 10px;
-}
-
-.beforeLabel {
-  position: absolute;
-  bottom: 0;
-  margin: 1rem;
-  font-size: 1em;
-  -webkit-user-select: none;
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -o-user-select: none;
-  user-select: none;
-}
-
-.afterLabel {
-  position: absolute;
-  bottom: 0;
-  margin: 1rem;
-  font-size: 1em;
-  -webkit-user-select: none;
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -o-user-select: none;
-  user-select: none;
-}
-
-.bal-handle {
-  height: 41px;
-  width: 41px;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  margin-left: -20px;
-  margin-top: -21px;
-  border: 2px solid #fff;
-  border-radius: 1000px;
-  z-index: 20;
-  pointer-events: none;
-  box-shadow: 0 0 10px rgb(12, 12, 12);
-}
-
-.handle-left-arrow,
-.handle-right-arrow {
-  width: 0;
-  height: 0;
-  border: 6px inset transparent;
-  position: absolute;
-  top: 50%;
-  margin-top: -6px;
-}
-
-.handle-left-arrow {
-  border-right: 6px solid #fff;
-  left: 50%;
-  margin-left: -17px;
-}
-
-.handle-right-arrow {
-  border-left: 6px solid #fff;
-  right: 50%;
-  margin-right: -17px;
-}
-
-.bal-handle::before {
-  bottom: 50%;
-  margin-bottom: 20px;
-  box-shadow: 0 0 10px rgb(12, 12, 12);
-}
-
-.bal-handle::after {
-  top: 50%;
-  margin-top: 20.5px;
-  box-shadow: 0 0 5px rgb(12, 12, 12);
-}
-
-.bal-handle::before,
-.bal-handle::after {
-  content: " ";
-  display: block;
-  width: 2px;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
   background: #fff;
-  height: 9999px;
-  position: absolute;
-  left: 50%;
-  margin-left: -1.5px;
+  /* Was #e5e5e5, 1.26:1 against the button's own white fill — a control boundary
+     WCAG 1.4.11 asks to reach 3:1. The measurement that matters is against the
+     #f5f5f5 code block the button sits on, not its own fill: #8f8f8f gave 3.23:1
+     inward but only 2.97:1 outward, so #858585 is used instead — 3.45:1 and 3.17:1,
+     clearing 3:1 on both edges while still reading as quiet chrome. */
+  border: 1px solid #858585;
+  border-radius: 4px;
+  color: #595959;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-@media screen and (max-width: 768px) {
-  .video-compare-container {
-    width: 100%;
-  }
-
-  .results-carousel .slider-pagination {
-    display: flex !important;
-    bottom: 0.25rem;
-  }
-
-  .results-carousel .slider-pagination .slider-page {
-    background: #fff;
-    opacity: 1;
-  }
-
-  .results-carousel .slider-navigation-previous,
-  .results-carousel .slider-navigation-next {
-    display: none !important;
-  }
-
-  .bal-container-small {
-    height: auto;
-    aspect-ratio: 3/2;
-  }
-
-  #example1 {
-    aspect-ratio: 16/9;
-  }
+/* Hover used to lighten the border to #b5b5b5 — 2.05:1, less visible than at rest,
+   so the feedback made the control harder to see. Darker instead. */
+.copy-code-btn:hover {
+  border-color: #6b6b6b;
+  color: #363636;
 }
 
-/* Math display toggling */
+.copy-code-btn.copied {
+  color: #257953;
+  border-color: #257953;
+}
+
+/* ---- Equations ----
+   Long display equations get a stacked variant for narrow screens; only one of
+   the pair is ever rendered. */
+
 .math-mobile {
   display: none;
 }
@@ -392,167 +431,74 @@ body {
   .math-desktop {
     display: none;
   }
-}
 
-/* ════════════════════════════════════════
-   PDF VIEWER MODAL
-   ════════════════════════════════════════ */
-.pdf-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-.pdf-overlay.active {
-  display: flex;
-  flex-direction: column;
-}
-
-.pdf-overlay.show {
-  opacity: 1;
-}
-
-.pdf-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 20px;
-  background: #ffffff;
-  border-bottom: 1px solid #e5e5e5;
-  color: #222222;
-  flex-shrink: 0;
-  position: relative;
-  font-family: 'Google Sans', 'Noto Sans', sans-serif;
-}
-
-.pdf-toolbar-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 1;
-  min-width: 0;
-  z-index: 1;
-}
-
-.pdf-logo-close {
-  color: #363636;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  transition: opacity 0.2s;
-  flex-shrink: 0;
-}
-
-.pdf-logo-close:hover {
-  opacity: 0.7;
-}
-
-.pdf-logo-close .logo-desktop {
-  display: inline-flex;
-}
-
-.pdf-logo-close .logo-mobile {
-  display: none;
-}
-
-.pdf-title {
-  font-family: 'Google Sans', 'Noto Sans', sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: #222222;
-}
-
-.pdf-toolbar-actions {
-  display: flex;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.pdf-toolbar-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 16px;
-  border-radius: 6px;
-  border: 1px solid #dbdbdb;
-  background: #f5f5f5;
-  color: #595959;
-  font-family: 'Google Sans', 'Noto Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s;
-  text-decoration: none;
-}
-
-.pdf-toolbar-btn:hover {
-  background: #ffffff;
-  border-color: #363636;
-  color: #363636;
-}
-
-.pdf-toolbar-btn.close-btn {
-  border: none;
-  background: none;
-  font-size: 22px;
-  padding: 4px 8px;
-  line-height: 1;
-  color: #595959;
-}
-
-.pdf-toolbar-btn.close-btn:hover {
-  background: none;
-  border-color: transparent;
-  color: #363636;
-}
-
-.pdf-viewer-container {
-  flex: 1;
-  width: 100%;
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
-  background: #f5f5f5;
-}
-
-.pdf-viewer-frame {
-  display: block;
-  border: none;
-  width: 100%;
-  height: 100%;
-}
-
-@media (max-width: 640px) {
-  .pdf-toolbar {
-    padding: 10px 14px;
+  .video-compare-container {
+    width: 100%;
   }
 
-  .pdf-title {
-    font-size: 13px;
-    flex-grow: 1;
+  /* Bulma pins .title.is-1 at a flat 3rem, which a long paper title cannot fit
+     on a phone. Scale with the viewport, with a floor so it stays a title. */
+  .publication-title.is-1 {
+    font-size: clamp(1.6rem, 7.2vw, 3rem);
   }
 
-  .pdf-toolbar-btn span.btn-label {
-    display: none;
+  .is-size-3 {
+    font-size: 1.4rem !important;
   }
 
-  .pdf-toolbar-btn {
-    padding: 7px 10px;
+  .is-size-5 {
+    font-size: 1rem !important;
   }
+}
 
-  .pdf-logo-close .logo-desktop {
-    display: none;
-  }
+/* ---- Display equations on narrow screens ----
+ *
+ * MathJax lays a display equation out at its intrinsic width and nothing clips it,
+ * so a formula wider than the viewport pushes the whole page sideways — below
+ * ~385px this page could be scrolled horizontally by ~65px. The `math-mobile`
+ * variants already restack the longest formulas, but some remain wider than a
+ * small phone whatever we do with line breaks.
+ *
+ * Letting the container scroll on its own axis keeps the equation legible and
+ * complete while the page itself stays fixed. Applied to the container rather than
+ * the <p>, so surrounding prose is unaffected.
+ */
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* Room for the scrollbar so it never sits on top of a glyph. */
+  padding-bottom: 2px;
+}
 
-  .pdf-logo-close .logo-mobile {
-    display: inline-flex;
+/* Inline math normally must not become a scroll container — that would break the
+   line box. But a long inline expression can still be wider than a small phone,
+   and nothing clips it, so it drags the page sideways. Allowing it to scroll only
+   at the narrowest widths keeps the formula complete and the page fixed. */
+mjx-container:not([display="true"]) {
+  max-width: 100%;
+}
+
+@media screen and (max-width: 400px) {
+  mjx-container:not([display="true"]) {
+    display: inline-block;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
   }
+}
+
+/* ---- Reserving space before the poster decodes ----
+ * See the note in slideshow.css. This page carries three source shapes, so the
+ * ratio is declared per carousel rather than globally. */
+.slideshow-sd .slideshow-slide > video {
+  aspect-ratio: 16 / 9;
+}
+
+.slideshow-square .slideshow-slide > video {
+  aspect-ratio: 1 / 1;
+}
+
+#teaser {
+  aspect-ratio: 101 / 60;
 }
