@@ -60,7 +60,7 @@ body {
   line-height: 0;
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 4px 16px var(--shadow);
 }
 
 .videoMerge {
@@ -95,7 +95,7 @@ body {
 
 .footer .icon-link {
   font-size: 25px;
-  color: #000;
+  color: var(--text-heading);
 }
 
 .link-block a {
@@ -108,13 +108,13 @@ body {
 }
 
 .publication-title {
-  color: #000;
+  color: var(--text-heading);
   margin-top: -20px;
   font-family: 'Google Sans', 'Google Sans Fallback', 'Noto Sans', sans-serif;
 }
 
 .publication-authors {
-  color: #000;
+  color: var(--text-heading);
   font-family: 'Google Sans', 'Google Sans Fallback', 'Noto Sans', sans-serif;
 }
 
@@ -123,7 +123,7 @@ body {
 }
 
 .publication-venue {
-  color: #000;
+  color: var(--text-heading);
   font-weight: bold;
 }
 
@@ -161,7 +161,7 @@ body {
   padding-bottom: 56.25%;
   overflow: hidden;
   border-radius: 10px !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 4px 16px var(--shadow);
 }
 
 .publication-video iframe {
@@ -207,7 +207,7 @@ body {
   height: auto;
   margin: 0 auto;
   border-radius: 10px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 4px 16px var(--shadow);
 }
 
 /* ---- Carousel widths matched to the source resolution ----
@@ -239,6 +239,36 @@ body {
   }
 }
 
+/* ---- Synthetic-scene carousel in dark mode ----
+ *
+ * The second results carousel shows the synthetic D-NeRF scenes, which are rendered on
+ * a pure black ground — sampled at 0,0,0 in all four corners of every poster. On the
+ * light page that reads as a framed black figure; on the dark page the figure and the
+ * page are the same colour, so the slides lose their edges entirely and the carousel
+ * becomes an indistinct black band.
+ *
+ * A hairline outline restores the boundary. `outline` rather than `border` so it does
+ * not participate in layout — a border would add 2px to each slide and shift the
+ * carousel's measured width, which the peek calculation depends on. The active slide
+ * gets a brighter line, keeping the selection cue that the shadow can no longer carry
+ * against black.
+ *
+ * Scoped to `.slideshow-square`, so the real-world carousel above — whose scenes have
+ * their own light backgrounds and visible edges — is untouched, as is every other site.
+ */
+[data-theme="dark"] .slideshow-square .slideshow-slide > video {
+  /* 0.38, not 0.22. This outline exists to give the slides an edge they otherwise lack
+     against the black page, so it has to clear the 3:1 WCAG 1.4.11 asks of a boundary —
+     0.22 composites to #383838, only 1.79:1, which defeated the point. 0.38 is 3.39:1. */
+  outline: 1px solid rgba(255, 255, 255, 0.38);
+  outline-offset: -1px;
+}
+
+[data-theme="dark"] .slideshow-square .slideshow-slide.is-active > video {
+  /* Kept a clear step above the inactive 0.38 so the selection still reads. 6.48:1. */
+  outline-color: rgba(255, 255, 255, 0.56);
+}
+
 /* ---- Table legend swatches ----
  *
  * The three chips in the results caption that name the colours used in the table.
@@ -252,6 +282,8 @@ body {
  */
 .swatch {
   color: #363636;
+  /* Fixed, not tokenised: the chips keep their pale fills in both themes because the
+     colours match the table they describe, so the text has to stay dark on them. */
   padding: 0 3px;
   border-radius: 3px;
 }
@@ -279,7 +311,7 @@ body {
 
 figcaption {
   font-size: 0.9rem;
-  color: #555;
+  color: var(--text-muted);
   margin-top: 8px;
 }
 
@@ -343,8 +375,8 @@ figcaption {
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: #595959;
-  background: #f0f0f0;
+  color: var(--text-quiet);
+  background-color: var(--bg-chip);
   border-radius: 999px;
   padding: 0.15em 0.6em;
   white-space: nowrap;
@@ -354,14 +386,14 @@ figcaption {
    discoverable without shouting on every entry. */
 .related-bibtex {
   font-size: 0.82rem;
-  color: #595959;
+  color: var(--text-quiet);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .related-bibtex:hover {
-  color: #363636;
+  color: var(--text-hover);
   border-bottom-color: #b5b5b5;
 }
 
@@ -370,7 +402,7 @@ figcaption {
 
 .bibtex-container {
   position: relative;
-  background: #f5f5f5;
+  background-color: var(--bg-code);
   border-radius: 8px;
   padding: 0.5rem;
 }
@@ -383,15 +415,15 @@ figcaption {
   align-items: center;
   justify-content: center;
   padding: 0.5rem;
-  background: #fff;
+  background-color: var(--bg);
   /* Was #e5e5e5, 1.26:1 against the button's own white fill — a control boundary
      WCAG 1.4.11 asks to reach 3:1. The measurement that matters is against the
      #f5f5f5 code block the button sits on, not its own fill: #8f8f8f gave 3.23:1
      inward but only 2.97:1 outward, so #858585 is used instead — 3.45:1 and 3.17:1,
      clearing 3:1 on both edges while still reading as quiet chrome. */
-  border: 1px solid #858585;
+  border: 1px solid var(--border);
   border-radius: 4px;
-  color: #595959;
+  color: var(--text-quiet);
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
@@ -402,13 +434,13 @@ figcaption {
 /* Hover used to lighten the border to #b5b5b5 — 2.05:1, less visible than at rest,
    so the feedback made the control harder to see. Darker instead. */
 .copy-code-btn:hover {
-  border-color: #6b6b6b;
-  color: #363636;
+  border-color: var(--border-hover);
+  color: var(--text-hover);
 }
 
 .copy-code-btn.copied {
-  color: #257953;
-  border-color: #257953;
+  color: var(--copied);
+  border-color: var(--copied);
 }
 
 /* ---- Equations ----
@@ -453,32 +485,83 @@ figcaption {
 
 /* ---- Display equations on narrow screens ----
  *
- * MathJax lays a display equation out at its intrinsic width and nothing clips it,
- * so a formula wider than the viewport pushes the whole page sideways — below
- * ~385px this page could be scrolled horizontally by ~65px. The `math-mobile`
- * variants already restack the longest formulas, but some remain wider than a
- * small phone whatever we do with line breaks.
+ * MathJax lays a display equation out at its intrinsic width and nothing clips it, so
+ * a formula wider than the viewport used to push the whole page sideways.
  *
- * Letting the container scroll on its own axis keeps the equation legible and
- * complete while the page itself stays fixed. Applied to the container rather than
- * the <p>, so surrounding prose is unaffected.
+ * This was previously solved with `overflow-x: auto`, which fixed the page but made
+ * every display equation a scroll container. Desktop browsers draw overlay scrollbars
+ * that appear only while scrolling, so it looked clean — but Android Chrome paints a
+ * classic track, putting a bar under all seven equations to accommodate the one that is
+ * actually too wide, and then only by ~25px.
+ *
+ * Shrink to fit instead. `font-size` cannot do it: MathJax writes `font-size: 121.4%`
+ * as an inline style on the container, and an inline style beats any stylesheet rule.
+ * So the scaling goes on `mjx-math`, the inner box, via a transform. `transform` does
+ * not affect layout, so the container is also given a matching height reduction — the
+ * scale is small enough that the leftover is a couple of pixels.
+ *
+ * A reader who wants the fine detail can pinch-zoom, which is how maths is normally
+ * read on a phone and does not require a scroll gesture inside a 40px-tall box.
  */
 mjx-container[display="true"] {
   max-width: 100%;
+  /* Scrollable as a safety net. The scale steps below cover ordinary phone widths, but
+     at 200% text a formula can need ~35% of its natural size — far past the 0.80 floor —
+     and `overflow: hidden` then made the remainder unreachable, which is content loss
+     rather than a nuisance. A scroll container only paints a bar when it actually
+     overflows, so in the common case the scaling means there is nothing to scroll and no
+     bar appears; when scaling is not enough the content stays reachable. */
   overflow-x: auto;
   overflow-y: hidden;
-  /* Room for the scrollbar so it never sits on top of a glyph. */
-  padding-bottom: 2px;
 }
 
-/* Inline math normally must not become a scroll container — that would break the
-   line box. But a long inline expression can still be wider than a small phone,
-   and nothing clips it, so it drags the page sideways. Allowing it to scroll only
-   at the narrowest widths keeps the formula complete and the page fixed. */
+/* Discrete steps rather than a fluid clamp: `scale()` takes a bare <number>, and
+   `clamp(0.8, 0.35 + 0.14vw, 1)` mixes a unitless value with a length, which is an
+   invalid calc() type — the whole declaration is dropped and nothing scales. Three
+   breakpoints cover the range; the widest formula across these pages needs ~80% to
+   clear a 320px screen. */
+@media screen and (max-width: 480px) {
+  mjx-container[display="true"] > mjx-math {
+    transform: scale(0.92);
+    /* `left top`, not `center top`. A transform does not change layout, so the box keeps
+       its unscaled width and `center` leaves the shrunken content centred on the
+       ORIGINAL centre — hanging off both sides equally, with the right-hand overflow
+       clipped and unreachable under the `overflow: hidden` above. Measured 36.9px of an
+       equation cut off at 320px. Anchoring at the left pulls the content into the box
+       instead; MathJax already centres the equation within `mjx-container`, so the
+       result still reads as centred. */
+    transform-origin: left top;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  mjx-container[display="true"] > mjx-math {
+    transform: scale(0.86);
+  }
+}
+
+@media screen and (max-width: 340px) {
+  mjx-container[display="true"] > mjx-math {
+    transform: scale(0.8);
+  }
+}
+
+/* Inline math must not become a scroll container — that would break the line box — and
+   must not scale independently of the sentence around it. Capping its width is enough:
+   long inline expressions are rare, and the page no longer overflows now that the
+   display equations fit. */
 mjx-container:not([display="true"]) {
   max-width: 100%;
 }
 
+/* Inline maths must not become a scroll container at normal widths — that would break
+   the line box. But a long inline expression can still be wider than a small phone, and
+   because it is `display: inline` a `max-width` does nothing to it, so nothing clips it
+   and it drags the whole page sideways. Allowing it to scroll on its own axis only at the
+   narrowest widths keeps the formula complete and the page fixed.
+
+   This matters most where a page has no *display* equations at all — transfira's only wide
+   maths is inline, so the scaling applied to `[display="true"]` never reaches it. */
 @media screen and (max-width: 400px) {
   mjx-container:not([display="true"]) {
     display: inline-block;
