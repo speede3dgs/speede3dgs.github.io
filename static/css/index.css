@@ -169,12 +169,6 @@ body {
   margin-bottom: -5px;
 }
 
-/* Caption directly under the results carousels. Was Bulma's `mt-1` helper, which
-   says how much space rather than what the element is. */
-.results-note {
-  margin-top: 0.25rem;
-}
-
 /* The embedded talk gets the same raised surface as the other media on the page,
    so the player reads as an inset object rather than a hole cut in the layout.
    The shadow sits on this wrapper, not the <iframe>: `overflow: hidden` is what
