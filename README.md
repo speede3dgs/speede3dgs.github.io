@@ -51,6 +51,8 @@ terms along.
 - **Media loaded on demand.** Video sources and poster frames are held in `data-` attributes
   and promoted when they are wanted, so a reader who never scrolls past the abstract does not
   pay for the results.
+- **Dual-codec video delivery.** Browsers that support AV1 receive smaller encodes; the
+  existing fast-start H.264 files remain as compatibility fallbacks.
 - **Space reserved before decode.** Images and canvases declare their source aspect ratio, so
   nothing shifts as media arrives.
 - **`cache_bust.py`** stamps a version query on every local asset — in the HTML, in `url()`
@@ -135,7 +137,7 @@ terms along.
 - **Results carousel** (`slideshow.js`, `slideshow.css`)  
   A dependency-free replacement for bulma-carousel, which needed jQuery and ~40 KB of library to do this. The track is a true ring: each slide is positioned by its *cyclic* distance from the active one, so last-to-first animates as one step rather than snapping across a seam. Draggable by mouse and touch; deliberately no auto-advance, since yanking a result away mid-inspection is worse than a click. Only the visible slide decodes — the rest are paused via `IntersectionObserver`. On phones the peek is dropped so the active slide takes the full column, and the neighbours sit off-screen behind a clip rather than being faded out, so a step is one transform on one curve instead of a fade and a slide fighting each other.
 - **Video comparison sliders** (`video_comparison.js`)  
-  Side-by-side video with a draggable divider, drawn to a canvas. The draw loop runs only while the canvas is on screen and the clip is playing, so two sliders do not burn CPU for the whole page. The backing store is capped at 2× DPR — beyond that the extra pixels cost real per-frame time for no perceptible gain. The container is sized to the canvas, so the rounded, shadowed surface always coincides with the picture.
+  Side-by-side video with a draggable divider, drawn to a canvas. On desktop the divider snaps back to its 50/50 default when the pointer leaves. The draw loop runs only while the canvas is on screen and the clip is playing, so two sliders do not burn CPU for the whole page. The backing store is capped at 2× DPR — beyond that the extra pixels cost real per-frame time for no perceptible gain. The container is sized to the canvas, so the rounded, shadowed surface always coincides with the picture.
 - **Lazy video** (`lazy-video.js`)  
   `loading="lazy"` is a no-op on `<video>`, so an autoplaying clip is fetched and decoded whether or not it has ever been seen. Sources live in `data-src` and posters in `data-poster` — `preload="none"` does not cover a poster — and both are promoted when the element scrolls into view, then paused when it leaves.
 - **In-page PDF viewer** (`pdf-modal.js`)  
@@ -150,6 +152,8 @@ the carousel, the theme switcher, `cache_bust.py` and the `tools/` scripts. Wher
 to all of them it is made in each, so the shared files are byte-identical once the version query
 strings are normalised. Read any of them as reference code, and borrow freely:
 
+- **[GOFish](https://3dgofish.github.io/)** — [source](https://github.com/3dgofish/3dgofish.github.io)
+- **[RIDE-Splat](https://ridesplat.github.io/)** — [source](https://github.com/ridesplat/ridesplat.github.io)
 - **[PUP 3D-GS](https://pup3dgs.github.io/)** — [source](https://github.com/pup3dgs/pup3dgs.github.io)
 - **[Speedy-Splat](https://speedysplat.github.io/)** — [source](https://github.com/speedysplat/speedysplat.github.io)
 - **[SplatSuRe](https://splatsure.github.io/)** — [source](https://github.com/splatsure/splatsure.github.io)
@@ -157,9 +161,8 @@ strings are normalised. Read any of them as reference code, and borrow freely:
 
 My personal site, **[tuallen.github.io](https://tuallen.github.io/)**
 ([source](https://github.com/tuallen/tuallen.github.io)), is a separate lineage — a different
-template, no Bulma, its own component system — but the carousel behaviour, the theme toggle and
-the cache-busting approach here were all worked out there first, so it is the closest thing to a
-reference implementation for those.
+template, no Bulma, and its own component system — but it shares the carousel behaviour, theme
+toggle, cache-busting approach, and other web-delivery conventions used across these sites.
 
 If you are starting a paper page from scratch, take Nerfies as the base and treat these as worked
 examples of where to go next. Anything from these repositories carries the CC BY-SA 4.0 terms

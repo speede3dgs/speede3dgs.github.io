@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://speede3dgs.github.io/</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-10-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://speede3dgs.github.io/static/images/teaser-card.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://speede3dgs.github.io/static/files/speede3dgs_poster.pdf</loc>

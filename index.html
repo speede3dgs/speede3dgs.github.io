@@ -20,7 +20,8 @@
 
     <meta charset="utf-8">
     <meta name="description"
-        content="SpeeDe3DGS: Speedy Deformable 3D Gaussian Splatting with Temporal Pruning and Motion Grouping. Boost dynamic Gaussian Splatting rendering speed from 20 to 276 FPS using temporal sensitivity pruning and groupwise SE(3) motion distillation, all while preserving the superior image quality of per-Gaussian neural motion.">
+        content="SpeeDe3DGS accelerates dynamic 3D Gaussian Splatting from 20 to 276 FPS using temporal pruning and groupwise SE(3) motion distillation while preserving quality.">
+    <meta name="author" content="Allen Tu, Haiyang Ying, Alex Hanson, Yonghan Lee, Tom Goldstein, Matthias Zwicker">
     <meta name="keywords"
         content="3D Gaussian Splatting, Dynamic Scenes, Neural Rendering, Computer Graphics, Deformable 3D Gaussian Splatting, De3DGS, Deformable 3DGS, DeformableGS, 3DGS">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,6 +30,20 @@
 
     <link rel="canonical" href="https://speede3dgs.github.io/">
     <meta name="robots" content="index,follow">
+
+    <meta name="citation_title" content="SpeeDe3DGS: Speedy Deformable 3D Gaussian Splatting with Temporal Pruning and Motion Grouping">
+    <meta name="citation_author" content="Allen Tu">
+    <meta name="citation_author" content="Haiyang Ying">
+    <meta name="citation_author" content="Alex Hanson">
+    <meta name="citation_author" content="Yonghan Lee">
+    <meta name="citation_author" content="Tom Goldstein">
+    <meta name="citation_author" content="Matthias Zwicker">
+    <meta name="citation_publication_date" content="2026-06">
+    <meta name="citation_conference_title" content="Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)">
+    <meta name="citation_arxiv_id" content="2506.07917">
+    <meta name="citation_abstract_html_url" content="https://speede3dgs.github.io/">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2506.07917">
+    <meta name="citation_language" content="en">
 
     <!-- Resource Hints. Only origins the page still contacts: Google Fonts
          for the async Google Sans, and jsDelivr for MathJax. The icon fonts
@@ -41,14 +56,15 @@
     <meta property="og:title"
         content="SpeeDe3DGS: Speedy Deformable 3D Gaussian Splatting with Temporal Pruning and Motion Grouping">
     <meta property="og:description"
-        content="Boost dynamic Gaussian Splatting rendering speed from 20 to 276 FPS using temporal sensitivity pruning and groupwise SE(3) motion distillation, all while preserving the superior image quality of per-Gaussian neural motion.">
+        content="SpeeDe3DGS accelerates dynamic 3D Gaussian Splatting from 20 to 276 FPS using temporal pruning and groupwise SE(3) motion distillation while preserving quality.">
     <meta property="og:url" content="https://speede3dgs.github.io/">
-    <meta property="og:image" content="https://speede3dgs.github.io/static/images/groupflow.png">
-    <meta property="og:image:width" content="4000">
-    <meta property="og:image:height" content="785">
+    <meta property="og:image" content="https://speede3dgs.github.io/static/images/teaser-card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt"
-        content="GroupFlow pipeline diagram: (a) input images feed dynamic Gaussian Splatting, producing (b) 4D Gaussians, which motion analysis clusters into (c) GroupFlow groups for per-group rigid motion modeling, with a refinement path back to the start.">
-    <meta property="og:type" content="website">
+        content="Three-way comparison of DeformableGS, SpeeDe3DGS pruning, and SpeeDe3DGS with GroupFlow, showing rendering speed, Gaussian count, training time, and model size.">
+    <meta property="og:type" content="article">
     <meta property="og:site_name" content="SpeeDe3DGS">
     <meta property="og:locale" content="en_US">
 
@@ -56,10 +72,10 @@
     <meta name="twitter:title"
         content="SpeeDe3DGS: Speedy Deformable 3D Gaussian Splatting with Temporal Pruning and Motion Grouping">
     <meta name="twitter:description"
-        content="Boost dynamic Gaussian Splatting rendering speed from 20 to 276 FPS using temporal sensitivity pruning and groupwise SE(3) motion distillation, all while preserving the superior image quality of per-Gaussian neural motion.">
-    <meta name="twitter:image" content="https://speede3dgs.github.io/static/images/groupflow.png">
+        content="SpeeDe3DGS accelerates dynamic 3D Gaussian Splatting from 20 to 276 FPS using temporal pruning and groupwise SE(3) motion distillation while preserving quality.">
+    <meta name="twitter:image" content="https://speede3dgs.github.io/static/images/teaser-card.jpg">
     <meta name="twitter:image:alt"
-        content="GroupFlow pipeline diagram: (a) input images feed dynamic Gaussian Splatting, producing (b) 4D Gaussians, which motion analysis clusters into (c) GroupFlow groups for per-group rigid motion modeling, with a refinement path back to the start.">
+        content="Three-way comparison of DeformableGS, SpeeDe3DGS pruning, and SpeeDe3DGS with GroupFlow, showing rendering speed, Gaussian count, training time, and model size.">
     <meta name="twitter:url" content="https://speede3dgs.github.io/">
 
     <script type="application/ld+json">
@@ -125,9 +141,10 @@
           }
         }
       ],
-      "description": "Boost dynamic Gaussian Splatting rendering speed from 20 to 276 FPS using temporal sensitivity pruning and groupwise SE(3) motion distillation, all while preserving the superior image quality of per-Gaussian neural motion.",
-      "image": "https://speede3dgs.github.io/static/images/groupflow.png",
+      "description": "SpeeDe3DGS accelerates dynamic 3D Gaussian Splatting from 20 to 276 FPS using temporal pruning and groupwise SE(3) motion distillation while preserving quality.",
+      "image": "https://speede3dgs.github.io/static/images/teaser-card.jpg",
       "datePublished": "2026-06",
+      "dateModified": "2026-10-30",
       "dateCreated": "2025-06-09",
       "identifier": {
         "@type": "PropertyValue",
@@ -169,40 +186,40 @@
          element is laid out. Preloading it moves it into the first round of
          requests; the href has to match the poster attribute exactly or the
          browser treats it as a second image and fetches it twice. -->
-    <link rel="preload" href="static/images/teaser_poster.jpg?v=2026.08.01.22" as="image" fetchpriority="high">
+    <link rel="preload" href="static/images/teaser_poster.jpg?v=2026.10.30" as="image" fetchpriority="high">
 
     <!-- Fonts. Noto Sans is self-hosted (see tools/build-webfonts.sh); Google
          Sans is proprietary, so it stays on Google's CDN but loads without
          blocking first paint, falling back to Noto Sans until it arrives. -->
-    <link rel="preload" href="./static/webfonts/noto-sans-latin.woff2?v=2026.08.01.22" as="font"
+    <link rel="preload" href="./static/webfonts/noto-sans-latin.woff2?v=2026.10.30" as="font"
         type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./static/css/noto-sans.css?v=2026.08.01.22">
+    <link rel="stylesheet" href="./static/css/noto-sans.css?v=2026.10.30">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans&display=swap"
         media="print" onload="this.media='all'">
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans&display=swap">
     </noscript>
 
-    <link rel="stylesheet" href="./static/css/bulma.min.css?v=2026.08.01.22">
-    <link rel="stylesheet" href="./static/css/theme.css?v=2026.08.01.22">
-    <link rel="stylesheet" href="./static/css/rhythm.css?v=2026.08.01.22">
-    <link rel="stylesheet" href="./static/css/icons.css?v=2026.08.01.22">
-    <link rel="stylesheet" href="./static/css/slideshow.css?v=2026.08.01.22">
-    <link rel="stylesheet" href="./static/css/pdf-modal.css?v=2026.08.01.22">
-    <link rel="stylesheet" href="./static/css/index.css?v=2026.08.01.22">
-    <link rel="stylesheet" href="./static/css/interactions.css?v=2026.08.01.22">
-    <link rel="icon" href="./static/images/favicon.svg?v=2026.08.01.22" type="image/svg+xml">
-    <link rel="icon" href="./static/images/favicon.png?v=2026.08.01.22" type="image/png" sizes="32x32">
-    <link rel="icon" href="./static/images/favicon.ico?v=2026.08.01.22" sizes="any">
-    <link rel="apple-touch-icon" href="./static/images/favicon.png?v=2026.08.01.22">
+    <link rel="stylesheet" href="./static/css/bulma.min.css?v=2026.10.30">
+    <link rel="stylesheet" href="./static/css/theme.css?v=2026.10.30">
+    <link rel="stylesheet" href="./static/css/rhythm.css?v=2026.10.30">
+    <link rel="stylesheet" href="./static/css/icons.css?v=2026.10.30">
+    <link rel="stylesheet" href="./static/css/slideshow.css?v=2026.10.30">
+    <link rel="stylesheet" href="./static/css/pdf-modal.css?v=2026.10.30">
+    <link rel="stylesheet" href="./static/css/index.css?v=2026.10.30">
+    <link rel="stylesheet" href="./static/css/interactions.css?v=2026.10.30">
+    <link rel="icon" href="./static/images/favicon.svg?v=2026.10.30" type="image/svg+xml">
+    <link rel="icon" href="./static/images/favicon.png?v=2026.10.30" type="image/png" sizes="32x32">
+    <link rel="icon" href="./static/images/favicon.ico?v=2026.10.30" sizes="any">
+    <link rel="apple-touch-icon" href="./static/images/favicon.png?v=2026.10.30">
 
-    <script defer src="./static/js/video_comparison.js?v=2026.08.01.22"></script>
-    <script defer src="./static/js/slideshow.js?v=2026.08.01.22"></script>
-    <script defer src="./static/js/lazy-video.js?v=2026.08.01.22"></script>
-    <script defer src="./static/js/script.js?v=2026.08.01.22"></script>
-    <script defer src="./static/js/pdf-modal.js?v=2026.08.01.22"></script>
-    <script defer src="./static/js/theme-switcher.js?v=2026.08.01.22"></script>
-    <script defer src="./static/js/math-fit.js?v=2026.08.01.22"></script>
+    <script defer src="./static/js/video_comparison.js?v=2026.10.30"></script>
+    <script defer src="./static/js/slideshow.js?v=2026.10.30"></script>
+    <script defer src="./static/js/lazy-video.js?v=2026.10.30"></script>
+    <script defer src="./static/js/script.js?v=2026.10.30"></script>
+    <script defer src="./static/js/pdf-modal.js?v=2026.10.30"></script>
+    <script defer src="./static/js/theme-switcher.js?v=2026.10.30"></script>
+    <script defer src="./static/js/math-fit.js?v=2026.10.30"></script>
     <!-- tex-chtml, not tex-mml-chtml: the -mml- bundle adds a MathML *input*
          processor and there is no <math> markup on this page, so it was dead
          weight. Same CHTML output, so equations render identically. The config
@@ -294,7 +311,7 @@
                                     </a>
                                 </span>
                                 <span class="link-block">
-                                    <a href="static/files/speede3dgs_poster.pdf?v=2026.08.01.22"
+                                    <a href="static/files/speede3dgs_poster.pdf?v=2026.10.30"
                                         title="SpeeDe3DGS: Speedy Deformable 3D Gaussian Splatting with Temporal Pruning and Motion Grouping"
                                         class="external-link button is-normal is-rounded is-dark" target="_blank"
                                         rel="noopener noreferrer">
@@ -335,10 +352,11 @@
         <section class="hero teaser">
             <div class="hero-body">
                 <div class="container is-centered">
-                    <video poster="static/images/teaser_poster.jpg?v=2026.08.01.22" id="teaser" muted loop playsinline
+                    <video poster="static/images/teaser_poster.jpg?v=2026.10.30" id="teaser" muted loop playsinline
                         preload="none" aria-label="SpeeDe3DGS teaser"
                         onclick="this.paused ? this.play() : this.pause()">
-                        <source data-src="./static/videos/teaser_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                        <source data-src="./static/videos/teaser_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                        <source data-src="./static/videos/teaser_compressed.mp4?v=2026.10.30" type="video/mp4">
                     </video>
                 </div>
             </div>
@@ -446,9 +464,10 @@
 
                             <div class="video-compare-container compare-sd">
                                 <video class="video" id="v2" loop playsinline muted preload="none"
-                                    data-poster="static/images/bell_side_by_side_poster.jpg?v=2026.08.01.22" onplay="resizeAndPlay(this)"
+                                    data-poster="static/images/bell_side_by_side_poster.jpg?v=2026.10.30" onplay="resizeAndPlay(this)"
                                     aria-label="Source video for the Bell comparison slider: DeformableGS baseline and SpeeDe3DGS renders side by side">
-                                    <source data-src="static/videos/bell_side_by_side_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <source data-src="static/videos/bell_side_by_side_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/bell_side_by_side_compressed.mp4?v=2026.10.30" type="video/mp4">
                                 </video>
                                 <canvas height="0" class="videoMerge" id="v2Merge" role="img"
                                     aria-label="Interactive comparison slider on the Bell scene: the DeformableGS baseline at 33.07 FPS with 186K Gaussians on the left half and SpeeDe3DGS pruning (TSP + TSS) at 277.22 FPS with 16K Gaussians on the right half, with a draggable divider between them"></canvas>
@@ -492,7 +511,7 @@
                         </div>
 
                         <h3 class="title is-4">GroupFlow</h3>
-                        <img src="static/images/groupflow.webp?v=2026.08.01.22" alt="GroupFlow motion distillation pipeline"
+                        <img width="2304" height="452" src="static/images/groupflow.webp?v=2026.10.30" alt="GroupFlow motion distillation pipeline"
                             class="paper-figure" loading="lazy">
                         <div class="content has-text-justified">
                             <p>
@@ -571,33 +590,39 @@
                         <div class="slideshow-viewport">
                             <div class="slideshow-track">
                                 <div class="slideshow-slide">
-                                    <video aria-label="Basin scene" preload="none" data-poster="static/images/basin_poster.jpg?v=2026.08.01.22" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/basin_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <video aria-label="Basin scene" preload="none" data-poster="static/images/basin_poster.jpg?v=2026.10.30" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
+                                    <source data-src="static/videos/basin_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/basin_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                                 <div class="slideshow-slide">
-                                    <video aria-label="As scene" preload="none" data-poster="static/images/as_poster.jpg?v=2026.08.01.22" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/as_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <video aria-label="As scene" preload="none" data-poster="static/images/as_poster.jpg?v=2026.10.30" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
+                                    <source data-src="static/videos/as_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/as_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                                 <div class="slideshow-slide">
-                                    <video aria-label="Bell scene" preload="none" data-poster="static/images/bell_poster.jpg?v=2026.08.01.22" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/bell_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <video aria-label="Bell scene" preload="none" data-poster="static/images/bell_poster.jpg?v=2026.10.30" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
+                                    <source data-src="static/videos/bell_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/bell_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                                 <div class="slideshow-slide">
-                                    <video aria-label="Cup scene" preload="none" data-poster="static/images/cup_poster.jpg?v=2026.08.01.22" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/cup_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <video aria-label="Cup scene" preload="none" data-poster="static/images/cup_poster.jpg?v=2026.10.30" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
+                                    <source data-src="static/videos/cup_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/cup_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                                 <div class="slideshow-slide">
-                                    <video aria-label="Plate scene" preload="none" data-poster="static/images/plate_poster.jpg?v=2026.08.01.22" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/plate_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <video aria-label="Plate scene" preload="none" data-poster="static/images/plate_poster.jpg?v=2026.10.30" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
+                                    <source data-src="static/videos/plate_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/plate_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                                 <div class="slideshow-slide">
-                                    <video aria-label="Sieve scene" preload="none" data-poster="static/images/sieve_poster.jpg?v=2026.08.01.22" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/sieve_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <video aria-label="Sieve scene" preload="none" data-poster="static/images/sieve_poster.jpg?v=2026.10.30" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
+                                    <source data-src="static/videos/sieve_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/sieve_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                             </div>
@@ -626,46 +651,54 @@
                         <div class="slideshow-viewport">
                             <div class="slideshow-track">
                                 <div class="slideshow-slide">
-                                    <video aria-label="Trex scene" preload="none" data-poster="static/images/trex_poster.jpg?v=2026.08.01.22" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/trex_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <video aria-label="Trex scene" preload="none" data-poster="static/images/trex_poster.jpg?v=2026.10.30" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
+                                    <source data-src="static/videos/trex_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/trex_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                                 <div class="slideshow-slide">
-                                    <video aria-label="Bouncingballs scene" preload="none" data-poster="static/images/bouncingballs_poster.jpg?v=2026.08.01.22" muted loop
+                                    <video aria-label="Bouncingballs scene" preload="none" data-poster="static/images/bouncingballs_poster.jpg?v=2026.10.30" muted loop
                                     playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/bouncingballs_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <source data-src="static/videos/bouncingballs_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/bouncingballs_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                                 <div class="slideshow-slide">
-                                    <video aria-label="Hellwarrior scene" preload="none" data-poster="static/images/hellwarrior_poster.jpg?v=2026.08.01.22" muted loop
+                                    <video aria-label="Hellwarrior scene" preload="none" data-poster="static/images/hellwarrior_poster.jpg?v=2026.10.30" muted loop
                                     playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/hellwarrior_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <source data-src="static/videos/hellwarrior_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/hellwarrior_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                                 <div class="slideshow-slide">
-                                    <video aria-label="Hook scene" preload="none" data-poster="static/images/hook_poster.jpg?v=2026.08.01.22" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/hook_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <video aria-label="Hook scene" preload="none" data-poster="static/images/hook_poster.jpg?v=2026.10.30" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
+                                    <source data-src="static/videos/hook_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/hook_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                                 <div class="slideshow-slide">
-                                    <video aria-label="Jumpingjacks scene" preload="none" data-poster="static/images/jumpingjacks_poster.jpg?v=2026.08.01.22" muted loop
+                                    <video aria-label="Jumpingjacks scene" preload="none" data-poster="static/images/jumpingjacks_poster.jpg?v=2026.10.30" muted loop
                                     playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/jumpingjacks_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <source data-src="static/videos/jumpingjacks_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/jumpingjacks_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                                 <div class="slideshow-slide">
-                                    <video aria-label="Lego scene" preload="none" data-poster="static/images/lego_poster.jpg?v=2026.08.01.22" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/lego_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <video aria-label="Lego scene" preload="none" data-poster="static/images/lego_poster.jpg?v=2026.10.30" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
+                                    <source data-src="static/videos/lego_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/lego_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                                 <div class="slideshow-slide">
-                                    <video aria-label="Mutant scene" preload="none" data-poster="static/images/mutant_poster.jpg?v=2026.08.01.22" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/mutant_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <video aria-label="Mutant scene" preload="none" data-poster="static/images/mutant_poster.jpg?v=2026.10.30" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
+                                    <source data-src="static/videos/mutant_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/mutant_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                                 <div class="slideshow-slide">
-                                    <video aria-label="Standup scene" preload="none" data-poster="static/images/standup_poster.jpg?v=2026.08.01.22" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
-                                    <source data-src="static/videos/standup_compressed.mp4?v=2026.08.01.22" type="video/mp4">
+                                    <video aria-label="Standup scene" preload="none" data-poster="static/images/standup_poster.jpg?v=2026.10.30" muted loop playsinline onclick="this.paused ? this.play() : this.pause()">
+                                    <source data-src="static/videos/standup_compressed.av1.mp4?v=2026.10.30" type='video/mp4; codecs="av01"'>
+                                    <source data-src="static/videos/standup_compressed.mp4?v=2026.10.30" type="video/mp4">
                                     </video>
                                 </div>
                             </div>
@@ -713,7 +746,7 @@
                                         RTX&nbsp;3090&nbsp;GPU, while our Train&nbsp;Time* is measured on an
                                         RTX&nbsp;A5000&nbsp;GPU.
                                     </figcaption>
-                                    <img src="./static/images/monodygaubench.webp?v=2026.08.01.22" alt="MonoDyGauBench results" class="paper-figure"
+                                    <img width="1950" height="710" src="./static/images/monodygaubench.webp?v=2026.10.30" alt="MonoDyGauBench results" class="paper-figure"
                                         loading="lazy" style="width:100%; height:auto;">
                                 </figure>
                             </div>
@@ -808,7 +841,7 @@
                     aria-label="arXiv abstract page">
                     <i class="ai ai-arxiv" aria-hidden="true"></i>
                 </a>
-                <a class="icon-link" href="static/files/speede3dgs_poster.pdf?v=2026.08.01.22" target="_blank"
+                <a class="icon-link" href="static/files/speede3dgs_poster.pdf?v=2026.10.30" target="_blank"
                     rel="noopener noreferrer"
                     title="SpeeDe3DGS: Speedy Deformable 3D Gaussian Splatting with Temporal Pruning and Motion Grouping"
                     aria-label="Poster PDF">
