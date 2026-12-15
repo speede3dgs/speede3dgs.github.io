@@ -1,15 +1,25 @@
 #!/usr/bin/env python3
 """MonoDyGauBench table (Table 2, the paper's tables/monodygaubench.tex) -> HTML for index.html.
 
-Usage: python3 tools/build-table.py [PAPER_DIR] > table.html
+Usage: python3 tools/build-table.py [PAPER_DIR] [--write | --check]
+  (no flag: print the table; --write: replace it in index.html; --check: fail if index.html is stale)
 
 The citation numbers are the ones the paper's table printed (its earlier image on this page).
-Asserts that every number in the tex appears, in order, in the output."""
+Each cited method's name links to its project page (EffGS has none we could confirm, so its arXiv
+abstract), opening in a new tab. Asserts that every number in the tex appears, in order, in the output."""
 import re, sys
 from pathlib import Path
-PAPER = Path(sys.argv[1] if len(sys.argv) > 1 else '/Users/allentu/efs/allentu/CVPR_Workshop/SpeeDe3DGS_with_Appendix')
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+PAPER = Path(ARGS[0] if ARGS else '/Users/allentu/efs/allentu/CVPR_Workshop/SpeeDe3DGS_with_Appendix')
 tex = (PAPER / 'tables/monodygaubench.tex').read_text()
 CITE = {'katsumata2023efficient': 20, 'li2023spacetime': 24, 'yang2023ICLR4dgs': 52, 'Wu2024CVPR4dgs': 47, 'yang2023deformable3dgs': 51}
+URL = {
+    'katsumata2023efficient': 'https://arxiv.org/abs/2311.12897',
+    'li2023spacetime': 'https://oppo-us-research.github.io/SpacetimeGaussians-website/',
+    'yang2023ICLR4dgs': 'https://fudan-zvg.github.io/4d-gaussian-splatting/',
+    'Wu2024CVPR4dgs': 'https://guanjunwu.github.io/4dgs/index.html',
+    'yang2023deformable3dgs': 'https://ingra14m.github.io/Deformable-Gaussians/',
+}
 body = tex.split(r'\midrule', 1)[1].split(r'\bottomrule')[0]
 groups = [g for g in body.split(r'\midrule')]
 def cell(c):
@@ -41,6 +51,8 @@ for g in groups:
         m = re.search(r'~\\cite\{([^}]*)\}', name)
         cite = f' <span class="mdg-cite">[{CITE[m.group(1)]}]</span>' if m else ''
         name = re.sub(r'~\\cite\{[^}]*\}', '', name).strip()
+        if m:
+            name = f'<a href="{URL[m.group(1)]}" target="_blank" rel="noopener noreferrer">{name}</a>'
         tds = []
         for c in parts[1:]:
             h, plain = cell(c); tds.append(h); texnums += re.findall(r'\d+\.\d+\*?', plain)
@@ -50,5 +62,18 @@ out.append('</table>\n</div>')
 html = '\n'.join(out)
 got = re.findall(r'\d+\.\d+\*?', re.sub(r'<[^>]+>', ' ', html))
 assert got == texnums, (len(got), len(texnums))
-print(html)
 print(f'<!-- {len(got)} numbers, all from the tex -->', file=sys.stderr)
+if '--write' not in sys.argv and '--check' not in sys.argv:
+    print(html)
+    sys.exit()
+page = Path(__file__).resolve().parent.parent / 'index.html'
+text = page.read_text()
+m = re.search(r'^( *)<div class="mdg-table-scroll".*?</table>\n *</div>\n', text, re.S | re.M)
+assert m, 'table block not found in index.html'
+block = ''.join(m.group(1) + line + '\n' for line in html.split('\n'))
+new = text[:m.start()] + block + text[m.end():]
+if '--check' in sys.argv:
+    sys.exit('index.html is stale' if new != text else 0)
+if new != text:
+    page.write_text(new)
+    print('updated index.html', file=sys.stderr)
