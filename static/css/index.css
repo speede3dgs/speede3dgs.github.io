@@ -425,6 +425,10 @@ figcaption {
   font-weight: 400;
 }
 
+/* Each reference number links to the cited work, like a citation in the text. */
+.mdg-table .mdg-cite a { color: var(--link); }
+.mdg-table .mdg-cite a:hover { color: var(--link-hover); text-decoration: underline; }
+
 .mdg-table td strong {
   color: var(--text-heading);
   font-weight: 700;
