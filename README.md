@@ -25,8 +25,9 @@ would not look the way they do without it.
 **Libraries.** [Bulma](https://bulma.io/) (MIT), purged to the rules this page uses;
 [Font Awesome](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/)
 (SIL OFL 1.1), subset to the glyphs in use; [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans)
-(SIL OFL 1.1), self-hosted; [MathJax](https://www.mathjax.org/) and
-[PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0), both loaded from a CDN on demand.
+(SIL OFL 1.1), self-hosted; [MathJax](https://www.mathjax.org/) 3.2.2 and
+[PDF.js](https://mozilla.github.io/pdf.js/) 3.11.174 (Apache 2.0), vendored unmodified in `static/vendor/`
+with their LICENSE files (PDF.js loaded on demand).
 
 **Licence.** The Nerfies template is released under
 [CC BY-SA 4.0](http://creativecommons.org/licenses/by-sa/4.0/), so this site is offered under the
@@ -49,10 +50,18 @@ terms along.
   maintaining by hand, and refuses to finish if a glyph is missing an outline or a stylesheet
   rule.
 - **Media loaded on demand.** Video sources and poster frames are held in `data-` attributes
-  and promoted when they are wanted, so a reader who never scrolls past the abstract does not
-  pay for the results.
+  and promoted when they near the viewport (a carousel within a screen of it), so a reader who
+  never scrolls past the abstract does not pay for the results.
+- **No third-party libraries.** MathJax and PDF.js are served from `static/vendor/`, the exact
+  releases the page used to fetch from jsDelivr and cdnjs. The page's remaining third-party
+  requests are Google Fonts (Google Sans), the Google Analytics tag and the YouTube embed.
+- **Native results table.** Table 2 is HTML generated from the paper's LaTeX by
+  `tools/build-table.py` (which checks every number against the tex), not an image: it is
+  selectable, sharp at any zoom, themed, and scrolls inside its own box on phones.
 - **Dual-codec video delivery.** Browsers that support AV1 receive smaller encodes; the
-  existing fast-start H.264 files remain as compatibility fallbacks.
+  existing fast-start H.264 files remain as compatibility fallbacks. Each AV1 `<source>`
+  carries its full codec string (e.g. `av01.0.04M.08`): browsers reject a bare `av01` and
+  would always fall through to H.264.
 - **Space reserved before decode.** Images and canvases declare their source aspect ratio, so
   nothing shifts as media arrives.
 - **`cache_bust.py`** stamps a version query on every local asset — in the HTML, in `url()`
@@ -135,9 +144,11 @@ terms along.
 │   │   └── video_comparison.js   # canvas-drawn split video
 │   ├── webfonts/            # subset icon fonts + Noto Sans
 │   ├── images/              # stills, figures, favicons
+│   ├── vendor/              # MathJax 3.2.2 and PDF.js 3.11.174, each with its LICENSE
 │   ├── videos/              # web-delivery encodes
 │   └── files/               # poster PDF + its scaled-down viewer copy
 ├── tools/
+│   ├── build-table.py       # Table 2 as HTML from the paper's LaTeX
 │   ├── build-webfonts.sh    # rebuild the font subsets
 │   └── build-media.sh       # re-encode video from the HQ masters
 ├── cache_bust.py            # stamp ?v= on every local asset
@@ -155,7 +166,7 @@ terms along.
 - **Lazy video** (`lazy-video.js`)  
   `loading="lazy"` is a no-op on `<video>`, so an autoplaying clip is fetched and decoded whether or not it has ever been seen. Sources live in `data-src` and posters in `data-poster` — `preload="none"` does not cover a poster — and both are promoted when the element scrolls into view, then paused when it leaves.
 - **In-page PDF viewer** (`pdf-modal.js`)  
-  Opens any PDF link in a focus-trapped overlay, loading PDF.js from cdnjs on first use rather than shipping it, and falling back to the browser's own viewer on mobile. A poster link is rewritten to its `_viewer.pdf` twin before being handed to the iframe — a conference poster is authored at print resolution, so the original is several megabytes that no on-screen reader needs.
+  Opens any PDF link in a focus-trapped overlay, loading the vendored PDF.js (`static/vendor/pdfjs`) on first use, and falling back to the browser's own viewer on mobile. A poster link is rewritten to its `_viewer.pdf` twin before being handed to the iframe — a conference poster is authored at print resolution, so the original is several megabytes that no on-screen reader needs.
 - **Footer colophon** (`.colophon` in `theme.css`)  
   Copyright, theme toggle and source link on one line, after the row of paper glyphs. The two `&middot;` separators are literal text in the markup: they are punctuation between three peers, not decoration. The toggle is a `<button>` rather than an `<a>` because it acts on this page instead of going anywhere, and it inherits its `font-size` from the line rather than being pinned to the glyph row's 25px, so it stays the size of the copyright beside it at every breakpoint. The source glyph takes the glyph row's lift-and-glow on hover rather than the sliding underline that every other link inside a `.content` paragraph gets — hence the `:not(.colophon)` on those prose selectors. The toggle is excluded from the lift, since it already answers a hover by setting the sun and raising the moon. The copyright year is the paper's publication year, not the current one: these pages are archival, so a fixed year needs no yearly re-stamping and cannot drift.
 
@@ -187,7 +198,7 @@ noted above.
 ## Local development
 
 ```sh
-./run_server.sh          # serve at http://localhost:8000
+./run_server.sh          # serve at http://127.0.0.1:8000 (loopback only)
 python3 cache_bust.py    # dry run: show which asset versions would change
 python3 cache_bust.py --apply
 tools/build-webfonts.sh  # regenerate the font subsets after adding an icon
