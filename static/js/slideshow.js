@@ -63,17 +63,15 @@
             : { matches: false };
 
         let position = 0;
-        /* Starts `true` deliberately. An audit flagged that this makes init()'s
-           synchronous syncPlayback() fetch the active slide's video even when the
-           carousel is far below the fold, which is real — but flipping it to `false`
-           and waiting for the IntersectionObserver was measured to leave the carousel
-           permanently unloaded whenever that first callback does not arrive (0 of 5
-           posters set, against 5 with this default). A carousel that never loads is a
-           worse failure than one that loads early, so the eager default stays and the
-           observer's job is to pause what is off screen rather than to permit loading.
-           The pre-scroll cost is bounded by `preload="none"` plus `data-src`: only the
-           active slide is promoted, not the whole set. */
-        let onScreen = true;
+        /* Two flags. `near` permits loading: the carousel is within a screen of the
+           viewport, so its posters and the active clip are fetched just before they
+           are seen rather than on page load (they are megabytes, and a reader who
+           stops at the abstract never needs them). `onScreen` permits playback.
+           An earlier version loaded eagerly because waiting for the observer once left
+           the carousel unloaded when its first callback did not arrive, so a timer
+           below falls back to the eager behaviour if the observer never reports. */
+        let near = !("IntersectionObserver" in window);
+        let onScreen = near;
 
         const dots = count < 2 ? [] : slides.map(function (_, i) {
             const dot = document.createElement("button");
@@ -244,16 +242,16 @@
         // eight clips would otherwise run eight decoders for one visible video.
         function syncPlayback() {
             const active = activeIndex();
-            if (onScreen) loadImages();
+            if (near) loadImages();
             slides.forEach(function (slide, i) {
                 const wanted = onScreen && i === active;
                 slide.querySelectorAll("video").forEach(function (v) {
                     // Every slide in the carousel gets its poster once the carousel
-                    // is on screen: the neighbours are visible at reduced opacity and
-                    // would otherwise be blank white boxes.
-                    if (onScreen) loadPoster(v);
+                    // is near the screen: the neighbours are visible at reduced opacity
+                    // and would otherwise be blank white boxes.
+                    if (near) loadPoster(v);
+                    if (near && i === active) loadVideo(v);
                     if (wanted) {
-                        loadVideo(v);
                         const p = v.play();
                         if (p && p.catch) p.catch(function () { });
                     } else if (!v.paused) {
@@ -398,10 +396,22 @@
         // Pause the whole set while it is off screen; resume the active slide when
         // it returns. A decoder running below the fold is pure waste.
         if ("IntersectionObserver" in window) {
+            let reported = false;
             new IntersectionObserver(function (entries) {
+                reported = true;
                 onScreen = entries[entries.length - 1].isIntersecting;
                 syncPlayback();
             }, { threshold: 0.1 }).observe(container);
+            new IntersectionObserver(function (entries) {
+                reported = true;
+                if (entries[entries.length - 1].isIntersecting && !near) {
+                    near = true;
+                    syncPlayback();
+                }
+            }, { rootMargin: "100% 0px" }).observe(container);
+            setTimeout(function () {
+                if (!reported) { near = onScreen = true; syncPlayback(); }
+            }, 4000);
         }
 
         /* Slide widths depend on images and fonts that may still be loading, so the
