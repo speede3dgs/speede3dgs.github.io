@@ -45,11 +45,8 @@
     <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2506.07917">
     <meta name="citation_language" content="en">
 
-    <!-- Resource Hints. Only origins the page still contacts: Google Fonts
-         for the async Google Sans. The icon fonts, Bulma, MathJax and PDF.js
-         are self-hosted now, and jQuery is gone entirely. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Resource Hints. Fonts, Bulma, MathJax and PDF.js are self-hosted and jQuery is gone, so the
+         only other origin contacted on load is Google Analytics. -->
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 
     <meta property="og:title"
@@ -187,17 +184,11 @@
          browser treats it as a second image and fetches it twice. -->
     <link rel="preload" href="static/images/teaser_poster.jpg?v=2026.12.15" as="image" fetchpriority="high">
 
-    <!-- Fonts. Noto Sans is self-hosted (see tools/build-webfonts.sh); Google
-         Sans is proprietary, so it stays on Google's CDN but loads without
-         blocking first paint, falling back to Noto Sans until it arrives. -->
-    <link rel="preload" href="./static/webfonts/noto-sans-latin.woff2?v=2026.12.15" as="font"
+    <!-- Font. Inter is self-hosted (static/css/inter.css, SIL OFL 1.1): one variable file covers
+         every weight and size on the page, so there is no request to Google Fonts. -->
+    <link rel="preload" href="./static/webfonts/inter-latin.woff2?v=2026.12.15" as="font"
         type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./static/css/noto-sans.css?v=2026.12.15">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans&display=swap"
-        media="print" onload="this.media='all'">
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans&display=swap">
-    </noscript>
+    <link rel="stylesheet" href="./static/css/inter.css?v=2026.12.15">
 
     <link rel="stylesheet" href="./static/css/bulma.min.css?v=2026.12.15">
     <link rel="stylesheet" href="./static/css/theme.css?v=2026.12.15">

@@ -24,8 +24,8 @@ would not look the way they do without it.
 
 **Libraries.** [Bulma](https://bulma.io/) (MIT), purged to the rules this page uses;
 [Font Awesome](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/)
-(SIL OFL 1.1), subset to the glyphs in use; [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans)
-(SIL OFL 1.1), self-hosted; [MathJax](https://www.mathjax.org/) 3.2.2 and
+(SIL OFL 1.1), subset to the glyphs in use; [Inter](https://github.com/rsms/inter)
+(SIL OFL 1.1, licence in `static/webfonts/LICENSE-Inter.txt`), self-hosted as one variable file; [MathJax](https://www.mathjax.org/) 3.2.2 and
 [PDF.js](https://mozilla.github.io/pdf.js/) 3.11.174 (Apache 2.0), vendored unmodified in `static/vendor/`
 with their LICENSE files (PDF.js loaded on demand).
 
@@ -42,9 +42,11 @@ terms along.
   framework's ~200 KB. jQuery, bulma-carousel and the full Font Awesome bundle are gone
   entirely. Because the purge is per-site, each of these pages carries a slightly different
   subset.
-- **Self-hosted, subset fonts.** Noto Sans is served as a variable font subset from this repo
-  rather than from Google's CDN, which removed a third-party round-trip before any text could
-  paint. The icon fonts are subset to only the glyphs in use — 13 of Font Awesome's ~2000
+- **Self-hosted, subset fonts.** Inter, the page's one typeface, is served as a single variable
+  file (`static/webfonts/inter-latin.woff2`, weights 400-700) from this repo, preloaded, with a
+  metrics-matched Arial fallback so the swap barely moves the layout. It replaced Noto Sans and
+  the Google Fonts stylesheet for Google Sans (proprietary, so it could not be self-hosted),
+  which was a third-party round-trip and a second font swap on every load. The icon fonts are subset to only the glyphs in use — 13 of Font Awesome's ~2000
   and Academicons' ~150, about 3 KB in total. Regenerate with `tools/build-webfonts.sh`, which
   scans the markup and JavaScript for the classes actually referenced, so no list needs
   maintaining by hand, and refuses to finish if a glyph is missing an outline or a stylesheet
@@ -54,7 +56,7 @@ terms along.
   never scrolls past the abstract does not pay for the results.
 - **No third-party libraries.** MathJax and PDF.js are served from `static/vendor/`, the exact
   releases the page used to fetch from jsDelivr and cdnjs. The page's remaining third-party
-  requests are Google Fonts (Google Sans), the Google Analytics tag and the YouTube embed.
+  requests are the Google Analytics tag and the YouTube embed.
 - **Native results table.** Table 2 is HTML generated from the paper's LaTeX by
   `tools/build-table.py` (which checks every number against the tex), not an image: it is
   selectable, sharp at any zoom, themed, and scrolls inside its own box on phones.
@@ -128,7 +130,7 @@ terms along.
 │   │   ├── icons.css             # @font-face + the glyphs in use
 │   │   ├── index.css             # this page's own styles
 │   │   ├── interactions.css      # hover and focus polish
-│   │   ├── noto-sans.css         # self-hosted body typeface
+│   │   ├── inter.css             # self-hosted Inter (@font-face, --font-sans)
 │   │   ├── pdf-modal.css         # shared with the sibling sites
 │   │   ├── rhythm.css            # vertical spacing scale, footer layout
 │   │   ├── slideshow.css         # carousel layout
@@ -142,7 +144,7 @@ terms along.
 │   │   ├── theme-switcher.js     # light/dark, persisted in localStorage
 │   │   ├── spotlight.js          # presenting mode: dim all but the section under the pointer
 │   │   └── video_comparison.js   # canvas-drawn split video
-│   ├── webfonts/            # subset icon fonts + Noto Sans
+│   ├── webfonts/            # subset icon fonts + Inter (with its OFL licence)
 │   ├── images/              # stills, figures, favicons
 │   ├── vendor/              # MathJax 3.2.2 and PDF.js 3.11.174, each with its LICENSE
 │   ├── videos/              # web-delivery encodes
