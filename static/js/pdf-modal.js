@@ -41,15 +41,20 @@ function _getSiteName() {
   return document.title.split(':')[0].trim();
 }
 
+/** pdf.js 3.11.174, self-hosted in static/vendor/pdfjs (byte-identical to the cdnjs
+ *  build this file used to load, with its LICENSE). Resolved against this script's own
+ *  URL rather than the page's, so it works from a page in a subdirectory too. */
+const _PDFJS_BASE = new URL('../vendor/pdfjs/build/',
+  (document.currentScript && document.currentScript.src) || location.href).href;
+
 /** Dynamically load pdf.js if not already loaded. */
 async function _loadPdfJs() {
   if (window.pdfjsLib) return;
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    script.src = _PDFJS_BASE + 'pdf.min.js';
     script.onload = () => {
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      pdfjsLib.GlobalWorkerOptions.workerSrc = _PDFJS_BASE + 'pdf.worker.min.js';
       resolve();
     };
     script.onerror = reject;

@@ -46,11 +46,10 @@
     <meta name="citation_language" content="en">
 
     <!-- Resource Hints. Only origins the page still contacts: Google Fonts
-         for the async Google Sans, and jsDelivr for MathJax. The icon fonts
-         and Bulma are self-hosted now, and jQuery is gone entirely. -->
+         for the async Google Sans. The icon fonts, Bulma, MathJax and PDF.js
+         are self-hosted now, and jQuery is gone entirely. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 
     <meta property="og:title"
@@ -224,7 +223,9 @@
     <!-- tex-chtml, not tex-mml-chtml: the -mml- bundle adds a MathML *input*
          processor and there is no <math> markup on this page, so it was dead
          weight. Same CHTML output, so equations render identically. The config
-         must precede the script tag. -->
+         must precede the script tag. MathJax 3.2.2 (the release the page loaded
+         from jsDelivr as mathjax@3) is vendored in static/vendor/mathjax with its
+         LICENSE; it finds its fonts relative to its own URL. -->
     <script>
         window.MathJax = {
             tex: {
@@ -238,7 +239,7 @@
             }
         };
     </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <script id="MathJax-script" async src="./static/vendor/mathjax/es5/tex-chtml.js?v=2026.12.05.1"></script>
 </head>
 
 <body>

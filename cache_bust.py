@@ -75,7 +75,9 @@ VERSION_RE = re.compile(
 # Which separator this site already uses, so a rewrite stays in its own convention.
 SEP_RE = re.compile(r"\?v=\d{4}([.-])")
 
-# Vendored third-party bundles, kept byte-for-byte as shipped. Unlike the
+# Vendored third-party bundles, kept byte-for-byte as shipped. The libraries in
+# static/vendor/ (MathJax, PDF.js) are never scanned, since only static/css and
+# static/js are; references to them in the HTML are versioned like any other. Unlike the
 # personal site these sit in the same static/css directory as our own files, so
 # they are identified by name.
 VENDOR_CSS_NAMES = {"bulma.min.css", "bulma-carousel.min.css"}
