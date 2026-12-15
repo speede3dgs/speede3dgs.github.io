@@ -748,8 +748,28 @@
                                         RTX&nbsp;3090&nbsp;GPU, while our Train&nbsp;Time* is measured on an
                                         RTX&nbsp;A5000&nbsp;GPU.
                                     </figcaption>
-                                    <img width="1950" height="710" src="./static/images/monodygaubench.webp?v=2026.12.05.1" alt="MonoDyGauBench results" class="paper-figure"
-                                        loading="lazy" style="width:100%; height:auto;">
+                                    <!-- Native table generated from the paper's tables/monodygaubench.tex; every number checked against it. -->
+                                    <div class="mdg-table-scroll" role="region" aria-label="Table 2: results on MonoDyGauBench" tabindex="0">
+                                    <table class="mdg-table">
+                                    <thead><tr><th scope="col">Method</th><th scope="col">PSNR&nbsp;<span class="mdg-arrow">↑</span></th><th scope="col">SSIM&nbsp;<span class="mdg-arrow">↑</span></th><th scope="col">MS-SSIM&nbsp;<span class="mdg-arrow">↑</span></th><th scope="col">LPIPS&nbsp;<span class="mdg-arrow">↓</span></th><th scope="col">FPS&nbsp;<span class="mdg-arrow">↑</span></th><th scope="col">Train Time (s)&nbsp;<span class="mdg-arrow">↓</span></th></tr></thead>
+                                    <tbody>
+                                    <tr><th scope="row">EffGS <span class="mdg-cite">[20]</span></th><td>21.84</td><td>0.672</td><td>0.725</td><td>0.347</td><td>177.21</td><td>3757.81</td></tr>
+                                    <tr><th scope="row">STG-decoder <span class="mdg-cite">[24]</span></th><td>21.81</td><td>0.678</td><td>0.742</td><td>0.352</td><td>109.42</td><td>5980.64</td></tr>
+                                    <tr><th scope="row">STG <span class="mdg-cite">[24]</span></th><td>19.51</td><td>0.583</td><td>0.643</td><td>0.475</td><td>181.70</td><td>5359.56</td></tr>
+                                    <tr><th scope="row">RTGS <span class="mdg-cite">[52]</span></th><td>21.61</td><td>0.663</td><td>0.720</td><td>0.350</td><td>143.37</td><td>7352.52</td></tr>
+                                    </tbody>
+                                    <tbody>
+                                    <tr><th scope="row">4DGS <span class="mdg-cite">[47]</span></th><td>23.55</td><td>0.708</td><td>0.765</td><td>0.277</td><td class="is-slow">62.99 (1.00×)</td><td>8628.89 (1.00×)</td></tr>
+                                    <tr><th scope="row">+ Pruning (Ours)</th><td>22.44</td><td>0.689</td><td>0.737</td><td>0.334</td><td><strong>179.64 (2.85×)</strong></td><td><strong>4358.17* (1.47×)</strong></td></tr>
+                                    <tr><th scope="row">+ GroupFlow (Ours)</th><td>21.00</td><td>0.667</td><td>0.705</td><td>0.380</td><td class="is-best"><strong>290.21 (4.61×)</strong></td><td><strong>4176.49* (2.07×)</strong></td></tr>
+                                    </tbody>
+                                    <tbody>
+                                    <tr><th scope="row">DeformableGS <span class="mdg-cite">[51]</span></th><td>24.07</td><td>0.694</td><td>0.755</td><td>0.283</td><td class="is-slow">20.20 (1.00×)</td><td>6227.43 (1.00×)</td></tr>
+                                    <tr><th scope="row">+ Pruning (Ours)</th><td class="is-best">23.86</td><td class="is-second">0.694</td><td class="is-second">0.749</td><td class="is-best">0.295</td><td><strong>137.01 (6.78×)</strong></td><td class="is-second"><strong>2850.60* (2.18×)</strong></td></tr>
+                                    <tr><th scope="row">+ GroupFlow (Ours)</th><td class="is-second">23.52</td><td class="is-best"><strong>0.709</strong></td><td class="is-best"><strong>0.771</strong></td><td class="is-second">0.313</td><td class="is-second"><strong>276.91 (13.71×)</strong></td><td class="is-best"><strong>2461.14* (2.53×)</strong></td></tr>
+                                    </tbody>
+                                    </table>
+                                    </div>
                                 </figure>
                             </div>
                         </div>
